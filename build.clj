@@ -2,7 +2,7 @@
   (:require [clojure.tools.build.api :as b]
             [deps-deploy.deps-deploy :as dd]))
 
-(def lib 'https://github.com/wsgtcyx/clojure-of-destiny-matrix)
+(def lib 'com.github.wsgtcyx/destiny-matrix-energy)
 (def version "0.1.0")
 (def class-dir "target/classes")
 (def basis (b/create-basis {:project "deps.edn"}))
@@ -20,6 +20,10 @@
                 :src-dirs ["src"]
                 :pom-data [[:description "Destiny Matrix energy/points calculator"]
                            [:url "https://destiny-matrix.cc/id/"]
+                           [:scm
+                            [:url "https://github.com/wsgtcyx/clojure-of-destiny-matrix"]
+                            [:connection "scm:git:https://github.com/wsgtcyx/clojure-of-destiny-matrix.git"]
+                            [:developerConnection "scm:git:ssh://git@github.com:wsgtcyx/clojure-of-destiny-matrix.git"]]
                            [:licenses
                             [:license
                              [:name "MIT"]
@@ -35,4 +39,4 @@
   (dd/deploy {:installer :remote
               :artifact jar-file
               :pom-file (b/pom-path {:class-dir class-dir
-                                     :lib lib})})
+                                     :lib lib})}))
