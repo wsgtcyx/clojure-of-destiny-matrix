@@ -35,7 +35,7 @@ clj -T:build jar
 ## Publish to Clojars
 
 1. Create a standalone git repository for this folder (recommended) and push to GitHub.
-2. Ensure `build.clj` `:url` points to your repository.
+2. Ensure `build.clj` `:url` is set to your desired homepage (e.g. `https://destiny-matrix.cc/id/`).
 3. Set credentials (Clojars username + token as password):
    - `CLOJARS_USERNAME`
    - `CLOJARS_PASSWORD`
